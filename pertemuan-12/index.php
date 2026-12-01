@@ -36,6 +36,28 @@ $minat = $_POST['minat'] ?? [];
 
 $errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $nama = is_string($_POST["nama"] ?? null)
+        ? trim($_POST["nama"])
+        : "";
+    $email = is_string($_POST["email"] ?? null)
+        ? trim($_POST["email"])
+        : "";
+    $semesterForm = is_string($_POST["semester"] ?? null)
+        ? trim($_POST["semester"])
+        : "";
+    $tanggal = is_string($_POST["tanggal"] ?? null)
+        ? trim($_POST["tanggal"])
+        : "";
+    $jenisPesan = is_string($_POST["jenis_pesan"] ?? null)
+        ? trim($_POST["jenis_pesan"])
+        : "";
+    $prodi = is_string($_POST["prodi"] ?? null)
+        ? trim($_POST["prodi"])
+        : "";
+    $pesan = is_string($_POST["pesan"] ?? null)
+        ? trim($_POST["pesan"])
+        : "";
+
     if (trim($nama ?? '') === '') {
         $errors[] = 'Nama lengkap wajib diisi. ';
     }
@@ -76,22 +98,22 @@ if (trim($semesterForm) !== '') {
 }
 if (trim($email) !== '') {
     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-        $pesanKesalahan .= 'Format email tidak valid. ';
+        $errors[] = 'Format email tidak valid. ';
     }
 }
 if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
-    $pesanKesalahan .= 'Jenis pesan tidak valid. ';
+    $errors[] = 'Jenis pesan tidak valid. ';
 }
 if (!in_array($prodi, ['SI', 'TI'], true)) {
-    $pesanKesalahan .= 'Program studi tidak valid. ';
+    $errors[] = 'Program studi tidak valid. ';
 }
 $minatDiizinkan = ['HTML', 'CSS'];
 if (!is_array($minat)) {
-    $pesanKesalahan .= 'Format pilihan topik tidak valid. ';
+    $errors[] = 'Format pilihan topik tidak valid. ';
 } else {
     foreach ($minat as $topik) {
         if (!in_array($topik, $minatDiizinkan, true)) {
-            $pesanKesalahan .= 'Pilihan topik tidak valid. ';
+            $errors[] = 'Pilihan topik tidak valid. ';
             break;
         }
     }
@@ -132,7 +154,7 @@ switch ($programStudi) {
 }
 // P7
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $_SESSION['pesanKesalahan'] = $pesanKesalahan;
+    $_SESSION['errors'] = $errors;
     $_SESSION['nama'] = $nama;
     $_SESSION['email'] = $email;
     $_SESSION['semester'] = $semesterForm;
@@ -144,7 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header('Location: index.php');
     exit;
 }
-$pesanKesalahan = $_SESSION['pesanKesalahan'] ?? '';
+$errors = $_SESSION['errors'] ?? [];
 $nama = $_SESSION['nama'] ?? '';
 $email = $_SESSION['email'] ?? '';
 $semesterForm = $_SESSION['semester'] ?? '';
@@ -265,9 +287,11 @@ const PROFIL_GITHUB = "2622500020-reni";
         </section>
         <section id="contact">
             <h2>Kontak</h2>
-            <?php if ($pesanKesalahan !== ''): ?>
+            <?php if (!empty($errors)): ?>
                 <p class="form-feedback-error">
-                    <?= htmlspecialchars($pesanKesalahan, ENT_QUOTES, 'UTF-8') ?>
+                    <?= implode('<br>', array_map(function ($error) {
+                        return htmlspecialchars($error, ENT_QUOTES, 'UTF-8');
+                    }, $errors)) ?>
                 </p>
             <?php endif; ?>
             <p>
