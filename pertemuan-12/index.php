@@ -1,9 +1,6 @@
 <?php
-#dimatikan pada P11
-#session_start();
-
+session_start();
 require_once("fungsi.php");
-#P11
 require_once("koneksi.php");
 
 // P11: Mengambil data kontak dari basis data menggunakan operasi READ.
