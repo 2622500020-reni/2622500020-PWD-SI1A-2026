@@ -34,31 +34,31 @@ $pesan = trim((string) ($_POST['pesan'] ?? ''));
 $tanggal = trim((string) ($_POST['tanggal'] ?? ''));
 $minat = $_POST['minat'] ?? [];
 
-$pesanKesalahan = '';
+$errors = [];
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (trim($nama ?? '') === '') {
-        $pesanKesalahan .= 'Nama lengkap wajib diisi. ';
+        $errors[] = 'Nama lengkap wajib diisi. ';
     }
     if (trim($email) === '') {
-        $pesanKesalahan .= 'Email wajib diisi. ';
+        $errors[] = 'Email wajib diisi. ';
     }
     if (trim($semesterForm) === '') {
-        $pesanKesalahan .= 'Semester wajib diisi. ';
+        $errors[] = 'Semester wajib diisi. ';
     }
     if (trim($tanggal) === '') {
-        $pesanKesalahan .= 'Tanggal kunjungan wajib diisi. ';
+        $errors[] = 'Tanggal kunjungan wajib diisi. ';
     }
     if ($jenisPesan === '') {
-        $pesanKesalahan .= 'Jenis pesan wajib dipilih. ';
+        $errors[] = 'Jenis pesan wajib dipilih. ';
     }
     if ($prodi === '') {
-        $pesanKesalahan .= 'Program studi wajib dipilih. ';
+        $errors[] = 'Program studi wajib dipilih. ';
     }
     if (trim($pesan) === '') {
-        $pesanKesalahan .= 'Pesan wajib diisi. ';
+        $errors[] = 'Pesan wajib diisi. ';
     }
     if (empty($minat)) {
-        $pesanKesalahan .= 'Minat wajib dipilih minimal satu. ';
+        $errors[] = 'Minat wajib dipilih minimal satu. ';
     }
 }
 if (trim($semesterForm) !== '') {
@@ -71,7 +71,7 @@ if (trim($semesterForm) !== '') {
         $semesterValid < 1 ||
         $semesterValid > 14
     ) {
-        $pesanKesalahan .= 'Semester harus berupa bilangan bulat antara 1 dan 14. ';
+        $errors[] = 'Semester harus berupa bilangan bulat antara 1 dan 14. ';
     }
 }
 if (trim($email) !== '') {
