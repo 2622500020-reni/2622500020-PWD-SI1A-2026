@@ -170,17 +170,11 @@ if (!in_array($jenisPesan, ['pertanyaan', 'saran'], true)) {
 if (!in_array($prodi, ['SI', 'TI'], true)) {
     $errors[] = 'Program studi tidak valid. ';
 }
-$minatDiizinkan = ['HTML', 'CSS'];
-if (!is_array($minat)) {
-    $errors[] = 'Format pilihan topik tidak valid. ';
-} else {
-    foreach ($minat as $topik) {
-        if (!in_array($topik, $minatDiizinkan, true)) {
-            $errors[] = 'Pilihan topik tidak valid. ';
-            break;
-        }
-    }
-}
+// Menyiapkan kueri INSERT.
+$sqlInsert = "INSERT INTO tbl_kontak_2622500020
+(nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
 // Bagian 1: Variabel dan konstanta
 $nim = "2611500023";
 $namaMahasiswa = "Reni Widiastuti";
@@ -476,14 +470,8 @@ const PROFIL_GITHUB = "2622500020-reni";
                     <?= htmlspecialchars($prodi, ENT_QUOTES, 'UTF-8') ?>
                 </p>
                 <p>Minat:</p>
-                <?php if (is_array($minat) && count($minat) > 0): ?>
-                    <ul>
-                        <?php foreach ($minat as $topik): ?>
-                            <li>
-                                <?= htmlspecialchars((string) $topik, ENT_QUOTES, 'UTF-8') ?>
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
+                <?php if (!empty($minat)): ?>
+                    <p><?= htmlspecialchars($minat, ENT_QUOTES, 'UTF-8') ?></p>
                 <?php else: ?>
                     <p>Tidak ada minat yang dipilih.</p>
                 <?php endif; ?>
