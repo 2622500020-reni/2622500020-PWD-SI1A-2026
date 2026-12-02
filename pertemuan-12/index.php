@@ -174,6 +174,25 @@ if (!in_array($prodi, ['SI', 'TI'], true)) {
 $sqlInsert = "INSERT INTO tbl_kontak_2622500020
 (nama, email, semester, tanggal, jenis_pesan, minat, prodi, pesan)
 VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+$stmt = mysqli_prepare($koneksi, $sqlInsert);
+if ($stmt) {
+    // Pengikatan parameter dan eksekusi statement.
+} else {
+    $_SESSION["form_errors"] = [
+        "Kueri penyimpanan data gagal disiapkan."
+    ];
+    $_SESSION["old_input"] = [
+        "nama" => $nama,
+        "email" => $email,
+        "semester" => $semesterForm,
+        "tanggal" => $tanggal,
+        "jenis_pesan" => $jenisPesan,
+        "minat" => $minatInput,
+        "prodi" => $prodi,
+        "pesan" => $pesan,
+    ];
+    unset($_SESSION["status_validasi"]);
+}
 
 // Bagian 1: Variabel dan konstanta
 $nim = "2611500023";
