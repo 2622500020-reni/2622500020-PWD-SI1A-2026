@@ -74,7 +74,7 @@ if (!is_array($minat)) {
     }
 }
 // Bagian 1: Variabel dan konstanta
-$nim = "2611500023";
+$nim = "2622500020";
 $namaMahasiswa = "Reni Widiastuti";
 $programStudi = "SI";
 $tahunAkademik = "2026/2027";
@@ -134,7 +134,7 @@ $pesan = $_SESSION['pesan'] ?? '';
 $ipk = 3.75;
 
 const NAMA_MATA_KULIAH = "Pemrograman Web Dasar";
-const PROFIL_GITHUB = "2611500023-aidilfitra";
+const PROFIL_GITHUB = "2622500020-reni";
 ?>
 
 <!doctype html>
@@ -181,7 +181,7 @@ const PROFIL_GITHUB = "2611500023-aidilfitra";
             </p>
             <img
                 src="img/foto-profil.jpg"
-                alt="Foto profil Aidil Fitra"
+                alt="Foto profil Reni Widiastuti"
                 widht="150"
                 height="200" />
         </section>
