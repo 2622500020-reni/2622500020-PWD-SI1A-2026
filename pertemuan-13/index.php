@@ -387,11 +387,12 @@ Anda" required><?= htmlspecialchars($oldInput["pesan"] ?? "", ENT_QUOTES, "UTF-8
             <article id="hasilKontak" class="submission-result" aria-live="polite">
                 <h3>Data Kontak dari Basis Data</h3>
                 <?php if (count($dataKontak) > 0): ?>
-                    <!-- Perulangan foreach untuk menampilkan data kontak. -->
+                    <!-- Perulangan 9 untuk menampilkan data kontak. -->
                     <?php foreach ($dataKontak as $data): ?>
                         <section>
                             <!-- Data kontak ditampilkan di sini. -->
                             <p><strong>ID:</strong> <?= bersihkan($data["id"]); ?></p>
+                            <p><a href="index.php?id=<?= bersihkan($data["id"]); ?>#contact">Edit</a></p>
                             <p><strong>Nama:</strong> <?= bersihkan($data["nama"]); ?></p>
                             <p><strong>Email:</strong> <?= bersihkan($data["email"]); ?></p>
                             <p><strong>Semester:</strong> <?= bersihkan($data["semester"]); ?></p>
